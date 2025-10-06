@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buy & Hold vs Rebalance Strategy</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <h2>Buy & Hold vs Rebalance Strategy</h2>
+    <div id="chart"></div>
+    <script>
+    async function fetchAndPlot() {
+        const resp = await fetch('/api/compare_strategies');
+        const result = await resp.json();
+        const buy = result.buy;
+        const reb = result.rebalance;
+        const traces = [
+            {
+                x: buy.dates,
+                y: buy.values,
+                name: 'Buy & Hold',
+                mode: 'lines',
+                type: 'scatter'
+            },
+            {
+                x: reb.dates,
+                y: reb.values,
+                name: 'Rebalance Strategy',
+                mode: 'lines',
+                type: 'scatter'
+            }
+        ];
+        Plotly.newPlot('chart', traces, {
+            title: 'Total $: Buy & Hold vs Rebalance Strategy',
+            xaxis: { title: 'Date' },
+            yaxis: { title: 'Total $' },
+            legend: { orientation: 'h' }
+        });
+    }
+    fetchAndPlot();
+    </script>
+</body>
+</html>
